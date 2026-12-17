@@ -1,0 +1,18 @@
+collision gap=3.000000 | size=1.000000 | coefficient=3.000000 | entropy=3.000000
+boundary gap=1.499996 | size=1.000000 | coefficient=1.000000
+grid gap=2.000000 | size=1.000000 | coefficient=2.000000
+collision gap=3.000000 | size=1.000000 | coefficient=3.000000 | entropy=3.000000
+boundary gap=1.499996 | size=1.000000 | coefficient=1.000000
+grid gap=2.000000 | size=1.000000 | coefficient=2.000000
+grid q=1/2, m=1, lists=10, first separating prefix on finite test grid=1
+grid q=1/2, m=2, lists=55, first separating prefix on finite test grid=2
+grid q=1/2, m=3, lists=220, first separating prefix on finite test grid=2
+grid q=1/2, m=4, lists=715, first separating prefix on finite test grid=2
+m=9 exact tails tie on powers 1 and 2, third-power difference = 3/8.
+p=(9/25,16/25), entropy bits=0.9426831893
+n=25, log2(type size)/n=0.8384896048, log2(rounding bound) approx -12.78
+n=100, log2(type size)/n=0.9067552072, log2(rounding bound) approx -48.13
+n=400, log2(type size)/n=0.9312087232, log2(rounding bound) approx -189.54
+n=1600, log2(type size)/n=0.9391900433, log2(rounding bound) approx -755.15
+n=6400, log2(type size)/n=0.9416536822, log2(rounding bound) approx -3017.59
+PASS: 30 scale tests at both precisions and exact grid and rescaling checks.

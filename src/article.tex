@@ -1,0 +1,57 @@
+\input{format.tex}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Dop}{\mathcal D}
+\newcommand{\Grid}{\mathcal G}
+\newcommand{\R}{\mathbb R}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\lead}[2]{\par\medskip\noindent\textbf{\tr{#1}{#2}}\enspace}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\paper}[1]{\textit{#1}}
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\fontsize{18}{22}\selectfont\bfseries
+\tr{Sharp recovery from noisy local gaps\\[1pt] in arithmetic tensor geometry}{\zhtitle}\par}
+\vspace{5pt}
+{\small\color{grayink}\tr{Research manuscript \quad 17 December 2026}{研究稿\quad 2026 年 12 月 17 日}}
+\end{center}
+\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}}
+\item[]\small\textbf{\tr{Abstract.}{摘要}}\enspace
+\tr{We study the noisy version of Le Blanc's reconstruction problem for a fixed set of local gaps. At a complex place the normalized singular values have sharp worst-case error of order $\eps^{1/r}$, whereas the polynomial of their squares has coefficient error of order $\eps$. We determine the rates for every positive power of the sizes. At a finite place the answer depends on which initial power sums separate multisets on the valuation grid. We also use the planar two-error theorem to identify a spectral cost for normalized positive diagonals and show that it is Lipschitz recoverable.}
+{我们研究 Le Blanc 提出的带噪恢复问题，固定一组局部间隙采样点。在复数处，归一化奇异值的最坏恢复误差的最优阶为 $\eps^{1/r}$，而以奇异值平方为参数的多项式系数误差的最优阶为 $\eps$。我们确定尺度取任意正次幂时的恢复阶。在有限处，答案取决于前几个幂和能否区分赋值网格上的多重集。我们还运用平面双误差定理刻画归一化正对角张量的一种谱成本，并证明它可按利普希茨精度恢复。}
+\end{list}
+
+\section{\tr{Question and error model}{问题与误差模型}}
+\tr{Le Blanc~\cite[Theorem 10.2 and Section 14.2(2)]{LB} recovers local sizes up to common scaling from exact gaps and asks about noisy data. We take the rank $r\ge2$, width $w>0$, place $v$ and $r-1$ distinct positive sampling parameters $\lambda_i$ to be known and fixed. For rank one the normalized size is known. Rank-deficient limits are allowed only as limits of the specified rank.}
+{Le Blanc~\cite[定理 10.2 及第 14.2 节问题 (2)]{LB} 用精确间隙恢复相差一个共同倍数的局部尺度，并提出带噪时的精度问题。我们固定已知的秩 $r\ge2$、宽度 $w>0$、赋值处 $v$ 及 $r-1$ 个不同的正采样参数 $\lambda_i$。秩为 1 时，归一化后尺度已知。降秩对象只作为给定秩的极限处理。}
+
+\tr{For a matrix let $x_i$ be its nonzero singular values divided by the Frobenius norm at infinity, or the absolute values of its nonzero Smith entries divided by their maximum at a finite place. For a shared diagonal use its coefficient magnitudes with the same normalization. Thus}
+{在无穷处，令 $x_i$ 为矩阵非零奇异值除以弗罗贝尼乌斯范数。在有限处，取非零 Smith 对角元的绝对值除以其中最大值。对共享对角张量，则用系数的绝对值作相同归一化。于是}
+\[
+ \sum_i x_i^2=1\quad(v\mid\infty),\qquad
+ \max_i x_i=1\quad(v\nmid\infty).
+\]
+\tr{Let $g(x)$ denote the vector of gaps from Section 2. Errors have $\ell^\infty$ norm at most $\eps$. The three targets, for fixed $u>0$, are the sorted list of $x_i^u$, the coefficient vector of $F_u(z)=\prod_i(1-x_i^u z)$, and, at infinity, the entropy of $p_i=x_i^2$. Use maximum absolute error throughout.}
+{记 $g(x)$ 为第 2 节定义的间隙向量，噪声的最大绝对值不超过 $\eps$。固定 $u>0$，考虑排序后的 $x_i^u$ 列表、多项式 $F_u(z)=\prod_i(1-x_i^u z)$ 的系数向量，以及无穷处 $p_i=x_i^2$ 的熵。均采用最大绝对误差。}
+
+\tr{For a target $T$ define the modulus}
+{对目标 $T$，定义连续模}
+\[
+ \omega_T(\delta)=\sup_{\|g(x)-g(y)\|_\infty\le\delta}
+                     \|T(x)-T(y)\|_\infty .
+\]
+\tr{The deterministic minimax error lies between $\omega_T(2\eps)/2$ and $\omega_T(2\eps)$. Two inputs can share their midpoint observation. Conversely, choosing any input consistent with the data gives the upper bound. All rates below are for $\eps\downarrow0$ with constants depending on the fixed parameters.}
+{确定性极小极大误差介于 $\omega_T(2\eps)/2$ 和 $\omega_T(2\eps)$ 之间。两个输入可以共用它们观测值的中点。反之，任取一个与读数相容的输入即可得到上界。以下各阶都指 $\eps\downarrow0$，常数允许依赖固定参数。}
+
+\lead{Related work.}{相关工作。}
+\tr{For exact recovery at integer powers see~\cite[Proposition 24]{MSW}. Le Blanc treats arbitrary positive powers. A public note~\cite[entry X1]{X1} studies rank-three finite-place prefix recovery with two weights chosen as a function of the depth $L$ and a noise threshold of order $L^{-2}$. Here the weights stay fixed as noise decreases. We seek absolute errors for the entire normalized list and its polynomial.}
+{整数幂情形的精确恢复见文献~\cite[命题 24]{MSW}。Le Blanc 处理了任意正幂。一份公开研究记录~\cite[条目 X1]{X1} 讨论有限处秩为 3 时的前缀恢复，两个权重随目标深度 $L$ 选取，噪声阈值为 $L^{-2}$ 量级。本文在噪声下降时固定权重，研究整个归一化列表及其多项式的绝对误差。}
+\input{forward}
+\input{interpolation}
+\input{arch}
+\input{lower}
+\input{finite}
+\input{cost}
+\input{examples}
+\input{notes}
+\end{document}

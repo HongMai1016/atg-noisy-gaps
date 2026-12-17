@@ -1,0 +1,39 @@
+\newpage
+\section{\tr{Sampling, sharp examples and limits}{采样、最坏例子与适用边界}}
+\lead{The special samples of \cite{LB}.}{文献~\cite{LB} 的特殊采样。}
+\tr{At infinity choose $\lambda_k=2wk/(r-k)$, $1\le k<r$. The powers are $2k/r$. With $y_i=x_i^{2/r}$, the first $r-1$ power sums are obtained by \eqref{gap} and the last is one. For $F_{2/r}$ the coefficient exponent is 1 and the parameter exponent is $1/r$. For noisy data project onto the compact feasible gap image (allowing zeros), then use Newton's identities on the corrected moments. This avoids taking real roots of an infeasible perturbed polynomial. The projection need not be computationally cheap.}
+{无穷处取 $\lambda_k=2wk/(r-k)$，$1\le k<r$，所得指数是 $2k/r$。记 $y_i=x_i^{2/r}$。前 $r-1$ 个幂和由式~\eqref{gap} 得到，最后一个为 1。对 $F_{2/r}$，系数指数为 1，参数指数为 $1/r$。数据带噪时，可将读数投影到允许零的紧致可行间隙集合，再对修正后的幂和使用牛顿恒等式。这样避免了对不可行的扰动多项式强求实根。投影本身未必便宜。}
+
+\tr{An explicit coefficient bound is available. Clip each gap to $[0,w\log r]$. Each resulting moment error is at most $r\eps/w=:\eta$. Write $e_j$ for the elementary symmetric coefficients and use hats for raw Newton estimates. From $je_j=\sum_{i=1}^j(-1)^{i-1} e_{j-i}M_{2i/r}$ one obtains $|\widehat e_j-e_j|\le C_j\eta$, with}
+{此时还有显式系数界。把每个间隙截到 $[0,w\log r]$。所得幂和误差至多为 $r\eps/w=:\eta$。记 $e_j$ 为初等对称系数，帽号表示直接用牛顿公式算出的估计。由 $je_j=\sum_{i=1}^j(-1)^{i-1}e_{j-i}M_{2i/r}$ 得 $|\widehat e_j-e_j|\le C_j\eta$，其中}
+\[
+ C_0=0,\qquad C_j=\frac1j\sum_{i=1}^j\left(r C_{j-i}+\binom r{j-i}\right).
+\]
+\tr{This uses $|\widehat M_{2i/r}|\le r$ and $e_k\le\binom rk$. For a nearest feasible fit, replace $\eps$ by $2\eps$.}
+{这里用到 $|\widehat M_{2i/r}|\le r$ 和 $e_k\le\binom rk$。若采用最近可行拟合，则把 $\eps$ 换为 $2\eps$。}
+
+\lead{Finite grids.}{有限处网格。}
+\tr{If $m q^{a_1}<1$, the first sum alone separates padded lists. At the highest differing grid value $s$, the leading difference is at least $s^{a_1}$ and the tail can cancel at most $m q^{a_1}s^{a_1}$. Thus the parameter error is at most $(E/(1-mq^{a_1}))^{u/a_1}$. The initial multiplicities may be read by base expansion.}
+{若 $m q^{a_1}<1$，第一幂和就能区分补零后的列表。设最高的重数不同的网格值为 $s$，首项差至少是 $s^{a_1}$，尾项抵消至多为 $m q^{a_1}s^{a_1}$。因此参数误差至多为 $(E/(1-mq^{a_1}))^{u/a_1}$。前几层重数可按进位展开逐层读出。}
+
+\tr{For $q=1/2,r=3$ and powers $1,2$, the padded tails $(1,0)$ and $(1/2,1/2)$ tie at the first sum. Thus $\ell_*=2$. The two full lists $(1,h,h^2)$ and $(1,h/2,h/2)$ for $h=2^{-N}$ have moment differences $h^2$ and $h^2/2+h^4$. The size error is of order $h$, whereas coefficients of $F_1$ have error of order $h^2$. Disregarding the zero in the compactification would miss this example.}
+{取 $q=1/2,r=3$，指数为 1 和 2。补零尾部 $(1,0)$ 与 $(1/2,1/2)$ 的第一幂和相等，所以 $\ell_*=2$。令 $h=2^{-N}$，两组完整列表 $(1,h,h^2)$ 与 $(1,h/2,h/2)$ 的幂和差为 $h^2$ 和 $h^2/2+h^4$。尺度差为 $h$ 量级，$F_1$ 的系数差却只有 $h^2$ 量级。忽略紧化时的零会漏掉这个例子。}
+
+\lead{Logarithmic loss.}{对数误差。}
+\tr{No uniform bound tending to zero holds for log sizes. Keep $r-1$ entries equal to 1 before normalization and use $h$ or $h^2$ as the last. All fixed positive moments converge to the same limits, while the log discrepancy diverges. The same holds for the literal reciprocal roots of $F_u$.}
+{若误差按尺度的对数衡量，则不存在一致趋零的界。归一化前保持 $r-1$ 项为 1，最后一项取 $h$ 或 $h^2$。任意固定正幂和都趋于相同极限，而对数差发散。直接考察 $F_u$ 的倒数型零点也有此现象。}
+
+\lead{A rank-three example.}{秩为 3 的数值例子。}
+\tr{For the colliding lists specified in Section 9, the table gives maximum absolute differences. The coefficient column uses $F_2$. The first two rows reduce $h$ by a factor of four, so the gap difference decreases about 64-fold and the size difference about fourfold.}
+{取第 9 节所述趋于重合的列表。表内为最大绝对差，系数一列使用 $F_2$。从前一行到第二行，$h$ 缩小至四分之一，间隙差约缩小为原来的 $1/64$，尺度差只缩小为原来的 $1/4$。}
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$h$ & \tr{Gap}{间隙} & \tr{Size}{尺度} & \tr{Coefficient}{系数}\\
+\midrule
+$2^{-6}$ & $1.9773\cdot10^{-7}$ & $3.8659\cdot10^{-3}$ & $8.8944\cdot10^{-7}$\\
+$2^{-8}$ & $3.0893\cdot10^{-9}$ & $9.6654\cdot10^{-4}$ & $1.3902\cdot10^{-8}$\\
+$2^{-12}$ & $7.5423\cdot10^{-13}$ & $6.0409\cdot10^{-5}$ & $3.3940\cdot10^{-12}$\\
+\bottomrule
+\end{tabular}
+\end{center}

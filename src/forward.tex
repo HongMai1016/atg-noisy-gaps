@@ -1,0 +1,38 @@
+\newpage
+\section{\tr{From arithmetic tensor geometry to power sums}{从算术张量几何到幂和}}
+\tr{Use natural logarithms except where specified. Let $S$ consist of at least two distinct planar sites, and let $w$ be half the perimeter of their convex hull, using length on a segment. Write $F_v$ for the Euclidean coefficient norm at a complex place and the maximum entry norm at a finite place of a totally imaginary number field. In the notation of the adelic comparison theorem~\cite[Theorem A.1]{Ad} put}
+{除特别注明外使用自然对数。令 $S$ 为至少两个不同平面点组成的有限集，$w$ 为其凸包周长的一半，线段按长度计算。取全虚数域，在复数处令 $F_v$ 为系数的欧氏范数，在有限处取各项绝对值的最大值。沿用阿代尔比较定理~\cite[定理 A.1]{Ad} 的记号，令}
+\[
+ g_v(\lambda)=H(M)+\lambda\log F_v(M)-P_{v,\lambda}(M),
+ \quad W_\lambda=w+\tfrac{\lambda}{2}\mathbf 1_{v\mid\infty},
+ \quad a=\lambda/W_\lambda .
+\]
+\tr{The global direct sum law gives $H(M)=w\log r$. The local direct sum law combines scalar values $\lambda\log s_i$ by $W_\lambda\log\sum_i\exp(\lambda\log s_i/W_\lambda)$, where $s_i$ are the unnormalized sizes. These formulas hold directly for weighted diagonals. For matrices at two sites use singular value or Smith decomposition. The basis changes are contractions in both directions. In particular no average over local functionals is needed here~\cite[Proposition 10.1]{LB}.}
+{全局直和律给出 $H(M)=w\log r$。令 $s_i$ 为归一化前的尺度。局部直和律将标量值 $\lambda\log s_i$ 合成为 $W_\lambda\log\sum_i\exp(\lambda\log s_i/W_\lambda)$。对加权对角张量可直接应用。对两个点上的矩阵，使用奇异值分解或 Smith 分解，相应换基及其逆都是压缩映射。这里无需对局部泛函求平均~\cite[命题 10.1]{LB}。}
+
+\tr{The scale cancels. Put $M_a(x)=\sum_i x_i^a$. Then}
+{共同尺度消去。记 $M_a(x)=\sum_i x_i^a$，于是}
+\begin{equation}\label{gap}
+ g_v(\lambda)=w\log r-W_\lambda\log M_a(x),\qquad
+ M_a(x)=r^{w/W_\lambda}\exp(-g_v(\lambda)/W_\lambda).
+\end{equation}
+\tr{Each measured $M_a$ lies in $[1,r]$, since $0<a<2$ at infinity and one coordinate is 1 at a finite place. Thus, for a pair of inputs and $\Delta M_a=M_a(x)-M_a(y)$,}
+{在无穷处 $0<a<2$，在有限处必有一项为 1，所以每个测得的 $M_a$ 都在 $[1,r]$ 内。记 $\Delta M_a=M_a(x)-M_a(y)$，由此得}
+\[
+ (W_\lambda/r)|\Delta M_a|\le|\Delta g_v(\lambda)|\le W_\lambda|\Delta M_a|.
+\]
+\tr{At infinity sort the exponents as $0<a_1<\cdots<a_{r-1}<a_r=2$, appending the known second moment. At a finite place erase one copy of 1 and subtract one from each power sum. This leaves $m=r-1$ entries and $m$ exponents $0<a_1<\cdots<a_m$.}
+{在无穷处补入已知的二次幂和，将指数排成 $0<a_1<\cdots<a_{r-1}<a_r=2$。在有限处删去一个 1，将每个幂和减去 1。这样剩下 $m=r-1$ 项与 $m$ 个指数 $0<a_1<\cdots<a_m$。}
+
+\lead{What depends on the preprints.}{对预印本的依赖。}
+\tr{Equation~\eqref{gap} is also a direct definition of the observation, identical to~\cite[eq.~(10.1)]{LB}. The inverse estimates below are unconditional statements for this explicit map. Their interpretation via adelic functionals uses~\cite{Ad}. Section 7 separately applies the simultaneous Euclidean and modular error bound of~\cite{ATG}.}
+{也可将式~\eqref{gap} 直接作为观测定义，它与文献~\cite[式 (10.1)]{LB} 一致。下文对该显式映射的反演估计无需假设预印本正确。其阿代尔泛函解释使用文献~\cite{Ad}。第 7 节另外使用文献~\cite{ATG} 的欧氏误差与模误差同时存在时的估计。}
+
+\lead{Coefficients.}{系数。}
+\tr{By Newton's identities, on $[0,1]^r$ the maximum coefficient difference of $F_u$ is comparable in both directions to $\max_{1\le k\le r}|\Delta M_{ku}|$. Both changes of coordinates are polynomial on bounded sets. The roots discussed below are those of $z^r F_u(1/z)$, namely the parameters themselves.}
+{由牛顿恒等式，在 $[0,1]^r$ 上，$F_u$ 的最大系数差与 $\max_{1\le k\le r}|\Delta M_{ku}|$ 互为常数倍上下界。两个方向的变换都是有界集上的多项式映射。下文所谓根均指 $z^r F_u(1/z)$ 的根，即参数本身。}
+\[
+ F_u(z)=\prod_i(1-x_i^u z),\qquad z^r F_u(1/z)=\prod_i(z-x_i^u).
+\]
+\tr{At an observed power $u=a$, the first polynomial is the local Witt polynomial of~\cite{LB} after dividing the sizes by $F_v(M)$. Its zeros are $x_i^{-u}$, while the roots of the second polynomial are $x_i^u$. The distinction matters when an entry tends to zero.}
+{取观测指数 $u=a$ 时，左式就是把尺度除以 $F_v(M)$ 后所得的局部维特多项式~\cite{LB}。左式的零点为 $x_i^{-u}$，右式的根为 $x_i^u$。当某一项趋于零时，两者的稳定性不同。}

@@ -1,0 +1,37 @@
+\newpage
+\section{\tr{A test-function estimate uniform at collisions}{对参数重合仍一致的测试函数估计}}
+\tr{Let $x,y\in(0,1]^r$ be sorted in increasing order and have unit Euclidean norm. Retain the complex-place exponents from Section 2. Put $A=a_{r-1}$, $E=\max_{i\le r}|\Delta M_{a_i}|$ and $\Dop=t\,d/dt$. For smooth $f$ on $(0,1]$ let}
+{令 $x,y\in(0,1]^r$ 按非降顺序排列，欧氏范数都为 1。沿用第 2 节复数处的指数。记 $A=a_{r-1}$、$E=\max_{i\le r}|\Delta M_{a_i}|$ 和 $\Dop=t\,d/dt$。对 $(0,1]$ 上的光滑函数 $f$，令}
+\[
+ B(f)=\max_{0\le j<r}\sup_{0<t\le1} t^{-A}|\Dop^{j}g(t)|,\qquad
+ g(t)=\Dop f(t).
+\]
+\begin{lemma}\label{test}
+\tr{For a constant depending only on the exponents and $r$,}
+{存在仅依赖指数与 $r$ 的常数，使}
+\begin{equation}\label{eqtest}
+ \left|\sum_i(f(x_i)-f(y_i))\right|\le C E B(f).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\tr{Let $C_0(t)=\#\{x_i\le t\}-\#\{y_i\le t\}$. The left side equals $|\int C_0g\,dt/t|$. As in the exact recovery argument of~\cite{LB}, $C_0$ has at most $r-1$ sign changes ignoring zero intervals. Indeed it is a sum of signed intervals between paired entries. Oppositely oriented intervals have disjoint interiors, and the endpoints are ordered. If all $r-1$ changes occur, each sign block uses one interval. The final separating point can then be taken at $\min(x_r,y_r)\ge1/\sqrt r$.}
+{令 $C_0(t)=\#\{x_i\le t\}-\#\{y_i\le t\}$。左侧等于 $|\int C_0g\,dt/t|$。与文献~\cite{LB} 的精确恢复论证一样，略去零区间，$C_0$ 至多变号 $r-1$ 次。它是配对坐标之间有向区间的指示函数之和。方向相反的区间内部不交，且端点有序。若变号恰有 $r-1$ 次，每个同号段只用一个区间，可取最后一个分隔点为 $\min(x_r,y_r)\ge1/\sqrt r$。}
+
+\tr{For $s\le r$, interpolate $g$ at $s$ distinct positive nodes by $\sum_{i=1}^s b_i t^{a_i}$. Such interpolation is unique since a nonzero sum of $s$ distinct powers has at most $s-1$ positive zeros with multiplicities, by division by one power and Rolle's theorem. Applying $\prod_{j\ne i,\,j\le s}(\Dop-a_j)$ to the interpolation error gives, at some $\xi$ in the node hull,}
+{在 $s\le r$ 个不同正节点上，用 $\sum_{i=1}^s b_i t^{a_i}$ 插值 $g$。插值唯一，因为除以一项幂后用罗尔定理归纳，$s$ 项不同幂的非零线性组合至多有 $s-1$ 个正零点，按重数计。将 $\prod_{j\ne i,\,j\le s}(\Dop-a_j)$ 作用于插值误差，可得在节点凸包中某个 $\xi$ 处，}
+\[
+ b_i\,\xi^{a_i}\prod_{j\ne i,\,j\le s}(a_i-a_j)
+   =\left[\prod_{j\ne i,\,j\le s}(\Dop-a_j)g\right](\xi).
+\]
+\tr{Indeed $(\Dop-a)h=t^{a+1}(t^{-a}h)'$ loses at most one zero at each step. Thus $|b_i|\ll B(f)$ for $i<r$. If $s=r$ and one node is at least $1/\sqrt r$, its interpolation equation also bounds $b_r$.}
+{这是因为 $(\Dop-a)h=t^{a+1}(t^{-a}h)'$ 每步至多损失一个零点。故对 $i<r$ 有 $|b_i|\ll B(f)$。若 $s=r$ 且一个节点至少为 $1/\sqrt r$，由该节点的插值方程还可控制 $b_r$。}
+
+\tr{Choose one separator at each of the $k$ sign changes and let $I$ interpolate on them by the first $k$ powers, with $I=0$ if $k=0$. Put $R=t^{a_{k+1}}-I(t^{a_{k+1}})$. Its only positive zeros are those separators, all simple, so $C_0R$ has one sign. The coefficients of $R$ are bounded by the preceding calculation on the first $k$ powers applied to $t^{a_{k+1}}$ (use weight $a_k$ if $k>0$). At a new node $t$, the quotient $(g-Ig)/R$ is the last coefficient of the enlarged interpolant. Its absolute value is $\ll B(f)$, including $k=r-1$ by the large separator. Therefore}
+{在每个变号位置取一个分隔点，共 $k$ 个。记用前 $k$ 个幂在这些点上的插值算子为 $I$，$k=0$ 时令 $I=0$。令 $R=t^{a_{k+1}}-I(t^{a_{k+1}})$。其正零点只有这些分隔点，且均为单根，故 $C_0R$ 不变号。将上面的插值估计用于 $t^{a_{k+1}}$ 可知 $R$ 的系数有界（$k>0$ 时用权重 $a_k$）。在新增节点 $t$ 处，商 $(g-Ig)/R$ 恰为扩充后插值式的末项系数，其绝对值为 $O(B(f))$。当 $k=r-1$ 时用上述大分隔点。于是}
+\[
+ \left|\int C_0(g-Ig)\frac{dt}t\right|
+ \ll B(f)\left|\int C_0R\frac{dt}t\right|\ll B(f)E .
+\]
+\tr{The $Ig$ term satisfies the same bound since $\int C_0t^a\,dt/t=-\Delta M_a/a$.}
+{由 $\int C_0t^a\,dt/t=-\Delta M_a/a$，$Ig$ 项也有同一上界。}
+\end{proof}

@@ -1,0 +1,27 @@
+\newpage
+\section{\tr{Sharpness at two different degeneracies}{两种退化情形下的最优性}}
+\begin{proof}[\tr{Lower bounds for Theorem~\ref{arch}}{定理~\ref{arch} 的下界}]
+\tr{First let all coordinates coalesce. Take a monic polynomial with $r$ distinct real roots, for instance $\prod_{i=1}^r(z-i)$. Adding a small nonzero constant gives another polynomial with $r$ distinct real roots by continuity at simple roots. Denote the ordered root lists by $v$ and $v'$. Their power sums of degrees $1,\ldots,r-1$ agree by Newton's identities. Form}
+{先让全部坐标趋于重合。取有 $r$ 个不同实根的首一多项式，例如 $\prod_{i=1}^r(z-i)$。由于单根连续变化，添加一个充分小的非零常数后仍有 $r$ 个不同实根。记两组有序根为 $v,v'$。由牛顿恒等式，它们从 1 次至 $r-1$ 次的幂和相同。令}
+\[
+ x_i(h)=\frac{1+h v_i}{\left(\sum_j(1+h v_j)^2\right)^{1/2}},
+ \qquad y_i(h)=\frac{1+h v'_i}{\left(\sum_j(1+h v'_j)^2\right)^{1/2}} .
+\]
+\tr{For every fixed $a>0$ the unnormalized power sums differ by $O(h^r)$, by Taylor expansion at 1. This includes $a=2$, so normalization preserves the bound. Yet some powered coordinate differs by $\asymp h$ for every $u>0$, as the first derivatives of the two normalizing factors agree. Taking $h$ a sufficiently small constant times $\eps^{1/r}$ gives the first obstruction.}
+{对每个固定 $a>0$，在 1 处作泰勒展开，两组未归一化的幂和相差 $O(h^r)$。取 $a=2$ 也成立，故归一化后仍有此界。但两个归一化因子的一阶导数相同，所以对每个 $u>0$ 都有某一项的 $u$ 次幂相差 $\asymp h$。取 $h$ 为充分小的正常数乘 $\eps^{1/r}$，即得第一种障碍。}
+
+\tr{Next let $m=r-1$ coordinates approach zero. There are distinct strictly increasing positive lists $v,v'$ of length $m$ with equal power sums at $a_1,\ldots,a_{m-1}$ and different sums at any one prescribed exponent $0<c<A$ outside the samples. Indeed, append $c$ to those $m-1$ powers. The Jacobian of the resulting map is invertible at any strictly increasing positive vector. Factoring rows and columns reduces it to the power interpolation matrix of Section 3. The inverse function theorem permits varying the last sum alone. For $m=1$ simply take two positive numbers.}
+{再让 $m=r-1$ 个坐标趋于零。对任意预先指定且未采样的 $0<c<A$，存在两组不同的严格递增正数列表 $v,v'$，长度均为 $m$，在 $a_1,\ldots,a_{m-1}$ 处幂和相同，在 $c$ 处幂和不同。事实上，在前 $m-1$ 个指数后补入 $c$。所得映射在任意严格递增正向量处的雅可比矩阵可逆，提取行、列因子后即为第 3 节的幂插值矩阵。逆函数定理允许只改变最后一个幂和。若 $m=1$，直接取两个不同正数即可。}
+
+\tr{Use the two unit lists}
+{使用下列单位范数列表}
+\[
+ x=(hv_1,\ldots,hv_m,\sqrt{1-h^2\|v\|_2^2}),\qquad
+ y=(hv'_1,\ldots,hv'_m,\sqrt{1-h^2\|v'\|_2^2}).
+\]
+\tr{Their large coordinates contribute $O(h^2)$ to each moment difference. Thus $E=O(h^A)$, whereas the powered lists differ by at least a constant times $h^u$. Also $|\Delta M_c|\asymp h^c$ for the prescribed $c$. Take $h$ proportional to $\eps^{1/A}$. Choosing $c$ to be the least unsampled $ku<A$ proves the coefficient obstruction. For the parameter obstruction any such auxiliary $c$ suffices.}
+{两组大坐标对各幂和之差贡献 $O(h^2)$，故 $E=O(h^A)$，而取幂后的列表至少相差正常数倍的 $h^u$。对指定的 $c$ 还有 $|\Delta M_c|\asymp h^c$。取 $h$ 与 $\eps^{1/A}$ 成正比。若存在未采样的 $ku<A$，取其中最小者作 $c$，即得系数障碍。对参数下界任选一个满足条件的辅助指数即可。}
+
+\tr{To see sharpness of exponent 1, vary two distinct positive coordinates along a circle, keeping their sum of squares fixed. The product of the sizes and the entropy of their squares both have nonzero derivatives, while all gap derivatives are bounded locally. The top coefficient of $F_u$ is the signed $u$th power of that product. All these lower bounds persist for diagonal matrices with positive rational entries before normalization, by approximating each pair to arbitrarily higher accuracy.}
+{指数 1 的最优性可由两个不同的正坐标沿圆周变化得到，保持平方和固定。尺度之积和平方列表的熵的导数均非零，而各间隙的导数局部有界。$F_u$ 的最高次系数等于该乘积的 $u$ 次幂乘以符号。对每对输入作精度足够高的有理数逼近，以上下界对归一化前具有正有理数对角元的矩阵仍成立。}
+\end{proof}

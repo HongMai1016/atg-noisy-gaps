@@ -1,0 +1,32 @@
+\newpage
+\section{\tr{Interpretation and reproducibility}{解释与复算}}
+\tr{For the squared normalized parameters $p_i$, the exponents simplify to $1$ for coefficients and $1/r$ for matching. An extra assumption on separation changes the second conclusion locally. At a strictly positive list of distinct sizes the power map with the appended second moment has an invertible Jacobian. Its inverse is locally Lipschitz. Near a collision there is no uniform constant of this type.}
+{取平方归一化参数 $p_i$ 时，系数指数简化为 1，匹配指数简化为 $1/r$。附加间隔假设会改变局部结论。在各项互异且严格为正的列表处，补入二次幂和的幂映射具有可逆雅可比矩阵，故逆映射局部利普希茨。趋于重合时，不存在这种统一常数。}
+
+\tr{At a fixed finite place, the indices in \eqref{finite} characterize the rates even for real sampling powers. For example the condition for $\ell_*\le j$ is that no two distinct multisets of at most $m$ nonzero grid terms have identical first $j$ moments. Equivalently no nonzero integer polynomial with each of its positive and negative coefficient masses at most $m$ vanishes at all $q^{a_i}$ for $i\le j$. This characterization does not assert an effective decision algorithm for arbitrary real inputs.}
+{在固定有限处，即使采样指数是实数，式~\eqref{finite} 中的下标仍刻画最优阶。例如，$\ell_*\le j$ 等价于两个各含至多 $m$ 个非零网格值的不同多重集不能有相同的前 $j$ 个幂和。也等价于不存在非零整系数多项式，其正系数之和与负系数绝对值之和均至多为 $m$，并在所有 $q^{a_i}$（$i\le j$）处消失。这一刻画没有给出任意实数输入下的有效判定算法。}
+
+\lead{A grid threshold.}{网格上的分界。}
+\tr{For $q=1/2$ and $a_i=i$, one has $\ell_*=2$ for $2\le m\le8$. The first sum fails by the padded example of Section 8. A polynomial vanishing at $1/2$ and $1/4$ is divisible in $\mathbb Z[t]$ by $1-6t+8t^2$ by Gauss's lemma. Choose its leading sign positive. Its leading coefficient is at least 8. At mass at most 8, all lower coefficients must be nonpositive, so there is at most one positive root. At $m=9$ the displayed divisor itself witnesses failure, and the third power separates since a third root $1/8$ forces leading mass at least 64.}
+{若 $q=1/2$ 且 $a_i=i$，则 $2\le m\le8$ 时 $\ell_*=2$。第 8 节的补零例子排除第一幂和。由高斯引理，在 $1/2$ 和 $1/4$ 消失的非零整系数多项式在 $\mathbb Z[t]$ 中被 $1-6t+8t^2$ 整除。令首项系数为正，则至少为 8。若正系数总和至多为 8，其余系数只能非正，故至多有一个正根。$m=9$ 时，该二次式本身即为反例，而加入三次幂和后可以区分，因为再有根 $1/8$ 将迫使首项系数至少为 64。}
+
+\lead{Numerical checks.}{数值压力测试。}
+\tr{The companion script tests $r=3,w=1$ with powers $2/3,4/3$. In the first construction of Section 5 it uses $v=(-1,0,1)$ and $v'=(-5,-3,8)/7$. These have identical sums and sums of squares, but different cubic sums. Halving $h$ therefore gives a gap difference of order $h^3$ and a size difference of order $h$. The script also checks the grid example, a near-zero obstruction and the integer rescaling in Section 7. Calculations are illustrative and do not replace any limiting argument.}
+{配套程序取 $r=3,w=1$，指数为 $2/3,4/3$。在第 5 节第一个构造中，取 $v=(-1,0,1)$ 和 $v'=(-5,-3,8)/7$。它们的一次和二次幂和相同，三次幂和不同。将 $h$ 逐次减半时，间隙差为 $h^3$ 量级，尺度差为 $h$ 量级。程序还检验有限处例子、趋零障碍和第 7 节的整数缩放。这些计算仅为示例，极限论证不依赖它们。}
+
+\tr{The results concern a single place, fixed rank and width, fixed samples and bounded deterministic noise. No claim is made for unknown rank, optimal sample design, relative loss, or joint inference over several places.}
+{这些结果针对单一赋值处、已知且固定的秩与宽度、固定采样点和有界确定性噪声。未知秩、最优采样设计、相对误差及多处联合推断均不在结论范围内。}
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}
+\bibitem{LB} A.-A. Le Blanc, \href{https://hexagonmath.org/2612.01557v1}{\paper{The eñe product, the big Witt ring and the asymptotic spectrum of tensors}}, Hexagon 2612.01557v1, 13 Dec 2026.
+\href{https://hexagonmath.org/pdf/2612.01557v1\#page=33}{\tr{Question 14.2(2)}{第 14.2 节问题 (2)}}.
+\bibitem{ATG} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\paper{Arithmetic tensor geometry}}, OpenAI Math Release, 11 Dec 2026 edition, Theorem 1.1.
+\bibitem{Ad} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{\paper{Adelic comparison for tensors and Hodge filtrations}}, OpenAI Math Release, 11 Dec 2026 edition, Theorem A.1.
+\bibitem{MSW} H. Melánová, B. Sturmfels and R. Winter, \href{https://arxiv.org/abs/2106.13981}{\paper{Recovery from power sums}}, arXiv:2106.13981, Proposition 24 \tr{(integer powers)}{（整数幂）}.
+\bibitem{X1} artuskg/serious-integers-public, \href{https://github.com/artuskg/serious-integers-public/blob/1f50193c13e028d1ffdae13cb7a00347b337d388/attacks/wave-23/astra63_w23_intake_0259z_nongithub.md}{\paper{Wave 23, External watchlist}, X1, Sharp two-weight resolution of a Smith prefix}, GitHub, 14 Dec 2026.
+\end{thebibliography}
+\endgroup
+\vfill
+{\footnotesize\color{grayink}\noindent\tr{AI-assisted research draft. The underlying preprints and the present arguments have not been independently certified here. No priority claim is made.}{AI 辅助研究稿。引用的预印本及本文论证尚未在本项目中得到外部独立认证。本文不作首创性声明。}\par}
+\end{document}

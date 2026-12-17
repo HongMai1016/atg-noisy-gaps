@@ -1,0 +1,5 @@
+g=(0.05889152, 0.11310009), epsilon=5e-9, lambda=(1,4), w=1
+x_1 in [0.3535528764, 0.3535538732]
+x_2 in [0.5443297620, 0.5443323912]
+x_3 in [0.7607249300, 0.7607266010]
+PASS: disjoint rational sign certificates and a feasible witness.

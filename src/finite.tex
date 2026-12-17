@@ -1,0 +1,26 @@
+\newpage
+\section{\tr{A fixed finite place}{固定的有限处}}
+\tr{Put $q=|\pi|_v\in(0,1)$ for a uniformizer $\pi$. After deleting one maximum, work on length-$m$ multisets in $\Grid=\{0,1,q,q^2,\ldots\}$, with zeros used for compactification. For a target $T$ on these lists, let $\ell(T)$ be the first index such that equality of the first $\ell(T)$ moments forces equality of $T$. Use $\ell_*$ for the whole list and $\ell_c$ for the sum of $c$th powers. All these indices lie between 1 and $m$. Indeed, the sign-change proof in Section 3, with $m$ powers, gives injectivity even with zeros. A nonzero counting difference would have a sign-matching power combination whose integral against it with measure $dt/t$ is nonzero. The powers are positive, so the integral exists at zero.}
+{取素元 $\pi$，令 $q=|\pi|_v\in(0,1)$。删去一个最大值后，考虑 $\Grid=\{0,1,q,q^2,\ldots\}$ 中长度为 $m$ 的多重集，加入零是为了紧化。对列表的目标量 $T$，令 $\ell(T)$ 为使前 $\ell(T)$ 个幂和相等足以推出 $T$ 相等的最小下标。整个列表记为 $\ell_*$，$c$ 次幂和记为 $\ell_c$。它们均介于 1 与 $m$ 之间。事实上，第 3 节的变号证明用于 $m$ 个幂时，即使有零仍可证明单射。若计数差非零，就有一个符号匹配的幂组合与计数差相乘后对 $dt/t$ 的积分非零。指数为正，故积分在零处收敛。}
+\begin{theorem}\label{grid}
+\tr{At this place the optimal exponents for the sorted powers and coefficients are}
+{在此处，排序后的幂与多项式系数的最优指数分别为}
+\begin{equation}\label{finite}
+ \gamma_{\rm par}=\frac{u}{a_{\ell_*}},\qquad
+ \gamma_{\rm coef}=\min_{1\le k\le m}\frac{ku}{a_{\ell_{ku}}}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\tr{Let $E$ be the maximum moment discrepancy. For the list, cancel common entries and pad with zeros. If the lists differ, divide by their joint maximum $s>0$. One list now contains 1 and the other is bounded by $q$. By compactness and the definition of $\ell_*$, some normalized discrepancy among the first $\ell_*$ is at least a fixed positive constant. Hence $E\gg s^{a_{\ell_*}}$, and the powered lists match within $s^u$, also after reinserting common entries.}
+{记 $E$ 为最大幂和差。对整个列表，消去相同项并补零。若两组有别，用两组剩余项合在一起的最大值 $s>0$ 除各项。一组现含 1，另一组至多为 $q$。由紧性和 $\ell_*$ 的定义，前 $\ell_*$ 个归一化幂和中至少有一个差不小于固定正常数。故 $E\gg s^{a_{\ell_*}}$，取幂后的列表可在 $s^u$ 以内匹配。放回公共项仍然如此。}
+
+\tr{For the moment $M_c$, put $j=\ell_c$. Now redefine $E$ using only the first $j$ discrepancies. We claim $|\Delta M_c|\ll E^{c/a_j}$. Otherwise take a violating sequence with the fewest total positive entries for which the ratio is unbounded. Normalize by the joint maximum $s$. With $E'$ the maximum normalized difference in the first $j$ moments, $E\ge s^{a_j} E'$. Thus the normalized target divided by $(E')^{c/a_j}$ is unbounded, forcing $E'\to0$ along a subsequence. Pass to limiting lists. Their first $j$ moments agree, so their $c$th moments agree.}
+{对幂和 $M_c$，令 $j=\ell_c$。以下 $E$ 仅取前 $j$ 个幂和的最大差。断言 $|\Delta M_c|\ll E^{c/a_j}$。否则，在比值无界的反例序列中，选两组正项总数最少的一种。按共同最大值 $s$ 归一化，记前 $j$ 个归一化幂和的最大差为 $E'$，则 $E\ge s^{a_j}E'$。因此归一化目标差除以 $(E')^{c/a_j}$ 无界，可取子列使 $E'\to0$。再取极限列表。前 $j$ 个幂和相等，故 $c$ 次幂和也相等。}
+
+\tr{Every positive entry of the limit is isolated, so it is eventually constant. Erase all such entries on both sides and pad with zeros. This preserves the first $j$ differences and the target difference. At least one 1 is removed, contradicting minimality. Newton's identities apply after removing the known factor $1-z$, a bounded invertible operation on its image.}
+{极限的每个正项都是孤立点，故最终恒定。两边删去所有这些正项并补零，前 $j$ 个差与目标差均不变。至少有一个 1 被删去，这与正项总数最少矛盾。最后去掉已知因子 $1-z$ 再用牛顿恒等式。该除法在其像上是有界可逆线性变换。}
+
+\tr{For either target use two grid lists agreeing through the preceding index but differing in the target. Multiply both by $s=q^N$, replacing zeros by $q^{KN}$ for a sufficiently large integer $K$. Restore a common 1. Data differ by $O(s^{a_j})$ and targets by order $s^c$, with $(j,c)=(\ell_*,u)$ for the list. Geometric scales lose only a constant. For coefficients take the minimizing moment in \eqref{finite}.}
+{对每个目标，取两组前 $j-1$ 个幂和相同而目标不同的网格列表。两组同乘 $s=q^N$，用 $q^{KN}$ 替换零，整数 $K$ 取足够大。放回公共的 1。数据相差 $O(s^{a_j})$，目标相差 $s^c$ 的量级，列表目标取 $(j,c)=(\ell_*,u)$。几何尺度的离散性只损失常数因子。对系数取式~\eqref{finite} 中达到最小值的幂和。}
+\end{proof}

@@ -1,0 +1,41 @@
+\newpage
+\section{\tr{The complex place}{复数处的最优恢复阶}}
+\tr{Write $\mathcal A=\{a_1,\ldots,a_{r-1},2\}$ and $A=a_{r-1}$. Use the convention $\min\varnothing=+\infty$. Here and below, an optimal exponent $\gamma$ means that the minimax error is bounded above and below by positive constant multiples of $\eps^\gamma$ for all sufficiently small $\eps$.}
+{令 $\mathcal A=\{a_1,\ldots,a_{r-1},2\}$，$A=a_{r-1}$，约定 $\min\varnothing=+\infty$。下文的最优指数 $\gamma$ 是指对所有充分小的 $\eps$，极小极大误差的上下界都是 $\eps^\gamma$ 的正常数倍。}
+\begin{theorem}\label{arch}
+\tr{At a complex place the optimal exponents for the sorted parameters $x_i^u$ and for the coefficients of $F_u$ are respectively}
+{复数处，排序后的参数 $x_i^u$ 与 $F_u$ 的系数的最优指数分别是}
+\begin{equation}\label{rates}
+ \gamma_{\rm par}=\min(1/r,u/A),\qquad
+ \gamma_{\rm coef}=\min\left(1,\min_{\substack{1\le k\le r\\ku\notin\mathcal A}}\frac{ku}{A}\right).
+\end{equation}
+\tr{The Shannon entropy of the squares has optimal exponent 1.}
+{平方列表的香农熵的最优指数为 1。}
+\end{theorem}
+
+\lead{Upper bounds for coefficients.}{系数上界。}
+\tr{For $c\ge A$, $B(t^c)$ is finite, hence $|\Delta M_c|\ll E$. The same holds for $f(t)=-t^2\log t^2$ because $A<2$. For $0<c<A$ fix a smooth cutoff $\chi$ equal to zero on $[0,1]$ and one on $[2,\infty)$. Then $f_h(t)=t^c\chi(t/h)$ differs from $t^c$ by $O(h^c)$ uniformly. Its Euler derivatives through order $r$ are $O(t^c)$ above $h$ and zero below. Lemma~\ref{test} gives}
+{若 $c\ge A$，则 $B(t^c)$ 有限，故 $|\Delta M_c|\ll E$。由于 $A<2$，$f(t)=-t^2\log t^2$ 也满足同一估计。对 $0<c<A$，固定光滑截断函数 $\chi$，在 $[0,1]$ 上为 0，在 $[2,\infty)$ 上为 1。则 $f_h(t)=t^c\chi(t/h)$ 与 $t^c$ 一致相差 $O(h^c)$。它至 $r$ 阶的欧拉导数在 $h$ 以上为 $O(t^c)$，以下为 0。由引理~\ref{test} 得}
+\[
+ |\Delta M_c|\ll h^c+E h^{c-A}\ll E^{c/A}\qquad(h=E^{1/A}).
+\]
+\tr{The case $E=0$ follows by sending $h$ to zero. Measured powers already have error at most $E$. Newton's identities give the coefficient bound.}
+{$E=0$ 时直接令 $h$ 趋于零。已测幂和误差至多为 $E$。再用牛顿恒等式即得系数界。}
+
+\lead{Upper bound for individual parameters.}{单个参数的上界。}
+\tr{Suppose $x_i^u-y_i^u=\delta>0$ after interchanging the two lists if needed. Take a smooth nondecreasing $\psi$ equal to zero up to $1/3$ and one from $2/3$ on. Set}
+{必要时交换两列表，设 $x_i^u-y_i^u=\delta>0$。取光滑非降函数 $\psi$，在 $1/3$ 之前为 0，从 $2/3$ 起为 1。令}
+\[
+ f(t)=\psi\big((t^u-y_i^u)/\delta\big).
+\]
+\tr{The sums of $f$ differ by at least 1, since at least $r-i+1$ entries of $x$ give 1, and at most $r-i$ entries of $y$ can give a nonzero value. On the support of the derivatives $t^u\ge\delta/3$. For $1\le j\le r$, $\Dop^j f$ is bounded by a constant times $\sum_{\ell=1}^j(t^u/\delta)^\ell$. Thus}
+{两组 $f$ 值的总和相差至少 1，因为 $x$ 至少有 $r-i+1$ 项给出 1，而 $y$ 至多有 $r-i$ 项给出非零值。导数支集上有 $t^u\ge\delta/3$。对 $1\le j\le r$，$\Dop^j f$ 由常数倍的 $\sum_{\ell=1}^j(t^u/\delta)^\ell$ 控制。因此}
+\[
+ 1\le C E B(f)\le C' E\,\delta^{-\max(r,A/u)} .
+\]
+\tr{This proves the asserted upper rate, without separation or a positive lower cutoff on the sizes.}
+{这证明了所列上界，无需假设尺度间有最小距离，也无需给尺度设正下限。}
+
+\lead{Two useful choices.}{两种常用选择。}
+\tr{Both $u=1$ and $u=2$ give parameter exponent $1/r$. For $u=2$ the coefficient exponent is always 1. For $u=1$ it is $1/A$ if $A>1$ and the power 1 was not sampled, and 1 otherwise.}
+{$u=1$ 和 $u=2$ 的参数指数均为 $1/r$。当 $u=2$ 时，系数指数恒为 1。当 $u=1$ 时，若 $A>1$ 且未采样一次幂，系数指数为 $1/A$，其余情形为 1。}
